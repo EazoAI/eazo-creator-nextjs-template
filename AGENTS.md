@@ -22,6 +22,12 @@ It does not govern Creator build orchestration.
 - Prefer Bun for install and scripts.
 - Before shipping, run `bun run lint` and `bun run build`.
 
+For an explicit owner action that should ask Eazo to work in the App's source chat, use
+`<AppAgentButton message="Summarize today's App data">Generate summary</AppAgentButton>`
+from `@/components/app-agent-button`. The Creator host checks eligibility and
+queues the message. The component renders only when the host confirms availability.
+Use a short prompt that describes the action. Keep private data in the App's authenticated storage.
+
 ## Must Preserve
 
 - `src/app/layout.tsx` keeps the platform provider chain: `I18nProvider`, `EazoProvider`, `UserSyncEffect`, `LocaleSyncEffect`, and `Toaster`.
