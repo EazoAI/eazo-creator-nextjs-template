@@ -1,5 +1,7 @@
 "use client";
 
+import { appLanguage } from "@/lib/i18n/locale";
+
 /** Reference locale control — restyle or fork for your app's header/settings UI. Keep changeLocale() wiring. */
 
 import { useCallback, useSyncExternalStore } from "react";
@@ -15,6 +17,10 @@ import {
 } from "@/i18n";
 
 export function LanguageSwitcher() {
+  return appLanguage.fixed ? null : <SystemLanguageSwitcher />;
+}
+
+function SystemLanguageSwitcher() {
   const { t, i18n } = useTranslation();
 
   const subscribePreference = useCallback(

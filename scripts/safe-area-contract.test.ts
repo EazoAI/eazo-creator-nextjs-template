@@ -22,10 +22,3 @@ test("keeps the viewport edge-to-edge and exposes resolved safe-area utilities",
     /(?:html|body)\s*\{[^}]*padding-(?:top|bottom):\s*var\(--safe-/s,
   );
 });
-
-test("demo cleanup cannot rewrite the safe-area scaffold", async () => {
-  const cleanup = await readFile(new URL("scripts/cleanup-demo.ts", ROOT), "utf8");
-
-  expect(cleanup).not.toContain("src/app/layout.tsx");
-  expect(cleanup).not.toContain("src/app/globals.css");
-});

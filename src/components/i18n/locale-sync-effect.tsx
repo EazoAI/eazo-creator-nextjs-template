@@ -1,5 +1,7 @@
 "use client";
 
+import { appLanguage } from "@/lib/i18n/locale";
+
 import { useEffect } from "react";
 import { useEazo } from "@eazo/sdk/react";
 import type { EazoState } from "@eazo/sdk";
@@ -24,6 +26,10 @@ async function syncSystemLocale() {
 }
 
 export function LocaleSyncEffect() {
+  return appLanguage.fixed ? null : <SystemLocaleSyncEffect />;
+}
+
+function SystemLocaleSyncEffect() {
   const deviceLocale = useEazo(selectDeviceLocale);
 
   useEffect(() => {

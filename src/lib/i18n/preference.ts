@@ -1,5 +1,5 @@
 import { device } from "@eazo/sdk";
-import { normalizeLocale, type LocaleCode } from "@/lib/i18n/locale";
+import { appLanguage, normalizeLocale, type LocaleCode } from "@/lib/i18n/locale";
 
 export const LOCALE_STORAGE_KEY = "eazo-app.locale.v1";
 
@@ -14,6 +14,7 @@ function isEmbeddedInFrame(): boolean {
  * the SDK only snapshots the browser language, so other pages read `navigator`.
  */
 export function detectSystemLocale(): LocaleCode {
+  if (appLanguage.fixed) return appLanguage.fixed;
   if (isEmbeddedInFrame()) {
     const hostLocale = normalizeLocale(device.locale);
     if (hostLocale) return hostLocale;
@@ -31,12 +32,14 @@ export function detectSystemLocale(): LocaleCode {
 }
 
 export function parseLocalePreference(raw: string | null | undefined): LocalePreference {
+  if (appLanguage.fixed) return appLanguage.fixed;
   if (!raw) return "system";
   if (raw === "system") return "system";
   return normalizeLocale(raw) ?? "system";
 }
 
 export function resolveLocalePreference(preference: LocalePreference): LocaleCode {
+  if (appLanguage.fixed) return appLanguage.fixed;
   return preference === "system" ? detectSystemLocale() : preference;
 }
 
