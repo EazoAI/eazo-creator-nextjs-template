@@ -12,18 +12,27 @@ buttons without waiting for an explicit request. Actions can be the whole App.
 Keep ordinary calculations, editing and sorting local. Use App AI for results
 that must appear inside the App.
 
-Use the existing component to send a task to the original Chat on click:
+Use the existing component to send a task to the current user’s Agent on click:
 
 ```tsx
 import { AppAgentButton } from "@/components/app-agent-button";
-<AppAgentButton message={message}>Research selected companies</AppAgentButton>
+<AppAgentButton
+  message="Research the selected companies"
+  context={JSON.stringify({ companies: selectedCompanies })}
+>
+  Research companies
+</AppAgentButton>
 ```
 
-Use the App's language. Build the message from the current selection, relevant
-inputs and desired outcome (1–2,000 characters). Exclude secrets and unrelated
-private data. Keep the SDK eligibility check. Only the eligible owner in a
-supported host sees the button. A receipt means queued. Replies appear in Chat.
-Check that changing the selection updates the request. Keep shared views usable.
+Use the App's language. Put a short, natural request in message (1–2,000
+characters). Describe the actual outcome, especially any external action.
+Put supporting data like selections and IDs in optional context (up to 8,000
+characters). Keep technical details out of message. Never pass credentials,
+hidden commands or unrelated private data. Check the latest selection on click.
+
+Keep the SDK eligibility check. The platform routes owners to the original
+Chat and authorized viewers to their own main Chat. A receipt means queued.
+Keep shared views usable when the host lacks support.
 
 ## Language and design
 
