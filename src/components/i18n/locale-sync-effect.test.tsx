@@ -2,14 +2,17 @@ import { afterEach, beforeEach, expect, test } from "bun:test";
 import { Window } from "happy-dom";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import i18n from "@/i18n";
+import { appLanguage } from "@/lib/i18n/locale";
+import i18n, { applyStoredLocalePreference } from "@/i18n";
 import { LOCALE_STORAGE_KEY } from "@/lib/i18n/preference";
 import { LocaleSyncEffect } from "./locale-sync-effect";
 
+const originalLanguage = appLanguage.fixed;
 let browserWindow: Window;
 let root: Root;
 
 beforeEach(async () => {
+  appLanguage.fixed = null;
   browserWindow = new Window({ url: "https://example.test" });
 
   Object.defineProperty(globalThis, "window", {
@@ -40,6 +43,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  appLanguage.fixed = originalLanguage;
   await act(async () => root.unmount());
   await browserWindow.close();
   Reflect.deleteProperty(globalThis, "window");
@@ -112,4 +116,14 @@ test("follows the iframe host locale while the preference is system", async () =
 
   await sendFromHost({ t: "evt", name: "device.changed", data: { locale: "en-US" } });
   expect(i18n.resolvedLanguage).toBe("en-US");
+});
+
+test("a fixed App language wins over storage and browser changes", async () => {
+  appLanguage.fixed = "zh-CN";
+  browserWindow.localStorage.setItem(LOCALE_STORAGE_KEY, "en-US");
+  await applyStoredLocalePreference();
+  await act(async () => { root.render(<LocaleSyncEffect />); });
+  window.dispatchEvent(new browserWindow.Event("languagechange"));
+  expect(i18n.resolvedLanguage).toBe("zh-CN");
+  expect(document.documentElement.lang).toBe("zh-CN");
 });
