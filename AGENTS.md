@@ -22,17 +22,21 @@ It does not govern Creator build orchestration.
 - Prefer Bun for install and scripts.
 - Before shipping, run `bun run lint` and `bun run build`.
 
-## Ask Eazo in the App's source chat
+## Design Apps that let users trigger Agent actions
 
-Use the existing `AppAgentButton` from `@/components/app-agent-button` when the
-creator explicitly asks for an App button whose work should continue in the Chat
-that created the App. Good uses include prioritizing selected tasks, explaining a
-filtered report, and drafting a handoff from the current project.
+Use the user's goal to identify tasks Eazo can perform. Offer them as
+buttons without waiting for an explicit request. These actions can be the
+App's main purpose or part of a larger workflow. Keep routine interactions
+like sorting and editing in the App.
 
-- Use an action label in the App's language. Build `message` from the current
-  selection or filter so it describes the requested action, the relevant data,
-  and the expected output. Keep the text within 2,000 characters by sending a
-  selection or summary. Keep secrets and unrelated private data out of the request.
+Let users configure tasks through forms, selectors, or lists. Use
+`AppAgentButton` to send each task to the Chat that created the App
+when the user clicks the button.
+
+- Label each button with the action in the App's language. Build `message`
+  from the task, relevant App data, current inputs and selections, and the
+  expected result. Summarize as needed to stay within 2,000 characters.
+  Keep secrets and unrelated private data out of the request.
 - Check that the installed `@eazo/sdk` exports `agentActions`. Use the template
   component and its existing API helper for this flow. If the capability is
   missing, report the SDK prerequisite. Source-Chat delivery uses the Creator
