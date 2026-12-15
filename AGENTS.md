@@ -7,12 +7,12 @@ Use Bun, Next.js App Router, TypeScript, Tailwind v4 and the existing UI primiti
 
 ## Agent actions
 
-Identify useful tasks Eazo can perform for the user's goal and offer them as
-buttons without waiting for an explicit request. Actions can be the whole App.
-Keep ordinary calculations, editing and sorting local. Use App AI for results
-that must appear inside the App.
+AppAgentButton lets users delegate tasks to their Eazo Agent
+directly from the App.
 
-Use the existing component to send a task to the current user’s Agent on click:
+When designing features, consider offering this button where
+the Agent can help users save time or accomplish their goals
+more effectively.
 
 ```tsx
 import { AppAgentButton } from "@/components/app-agent-button";
