@@ -8,35 +8,37 @@ import { canSendAppAgentAction, sendAppAgentAction } from "@/lib/api";
 
 interface AppAgentButtonProps {
   message: string;
+  context?: string;
   children: ReactNode;
   className?: string;
 }
 
 export function AppAgentButton(props: AppAgentButtonProps) {
   const userId = useEazo(state => state.auth.user?.id);
-  return <CreatorAction key={userId} {...props} />;
+  return <UserAction key={JSON.stringify([userId, props.context !== undefined])} {...props} />;
 }
 
-function CreatorAction({ message, children, className }: AppAgentButtonProps) {
+function UserAction({ message, context, children, className }: AppAgentButtonProps) {
   const { t } = useTranslation();
   const [available, setAvailable] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "accepted" | "failed">("idle");
   const prompt = message.trim();
 
+  const requireContext = context !== undefined;
   useEffect(() => {
     let mounted = true;
-    void canSendAppAgentAction().then(value => {
+    void canSendAppAgentAction(requireContext).then(value => {
       if (mounted) setAvailable(value);
     });
     return () => { mounted = false; };
-  }, []);
+  }, [requireContext]);
 
-  if (!available || !prompt || [...prompt].length > 2000) return null;
+  if (!available || !prompt || [...prompt].length > 2000 || (context && [...context].length > 8000)) return null;
 
   async function send() {
     setStatus("sending");
     try {
-      await sendAppAgentAction(prompt);
+      await sendAppAgentAction(prompt, context);
       setStatus("accepted");
     } catch {
       setStatus("failed");

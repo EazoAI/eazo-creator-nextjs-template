@@ -15,7 +15,7 @@
   "appAgentAction": {
     "sending": "Sending…",
     "accepted": "✓ Got it! I’ll reply in the chat shortly.",
-    "failed": "Couldn’t send the request. Check the App’s chat before trying again."
+    "failed": "Couldn’t send the request. Check your chat before trying again."
   },
   "language": {
     "label": "Language",

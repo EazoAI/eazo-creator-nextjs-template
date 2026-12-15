@@ -15,7 +15,7 @@
   "appAgentAction": {
     "sending": "发送中…",
     "accepted": "✓ 收到啦，稍后在对话里回复你。",
-    "failed": "请求发送失败。请先查看 App 的对话，再尝试发送。"
+    "failed": "请求发送失败。请先查看你的对话，再尝试发送。"
   },
   "language": {
     "label": "语言",
