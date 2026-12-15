@@ -38,6 +38,22 @@ keep screen styles local. Use full-bleed backgrounds, safe-pt / safe-pb on
 controls, accessible labels and comfortable phone tap targets. Handle loading,
 empty, failure and success states where applicable.
 
+## Common imports
+
+Client components (use only what you need):
+
+```ts
+import { useEazo } from "@eazo/sdk/react";
+import { request } from "@/lib/api/request";
+```
+
+Server routes:
+
+```ts
+import { requireAuth } from "@/lib/auth";
+import { upsertUser } from "@/lib/db/queries";
+```
+
 ## Preserve the platform
 
 - Keep layout providers, UserSyncEffect, Toaster, inspector script, viewportFit,
@@ -54,7 +70,7 @@ empty, failure and success states where applicable.
 - Only add services the task needs. Keep Drizzle schema, queries and migrations
   in src/lib/db. Include generated migrations. Register user-scoped MCP tools
   in src/lib/mcp/server.ts. Preserve the MCP transport.
-- For AI, memory, storage, MCP or notifications read the relevant section of
+- For API examples, AI, memory, storage, MCP or notifications read the relevant section of
   references/platform.md. Use the supplied platform environment.
 
 ## Verification

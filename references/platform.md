@@ -1,3 +1,20 @@
+### Authenticated data
+
+In client helpers import `request` from `@/lib/api/request` (also exported by
+`@/lib/api`). It returns a Response. Check `response.ok` before reading JSON.
+Use `useEazo((state) => state.auth.authenticated)` for reactive client state.
+Always check the session again in the route. For a user-owned write:
+
+```ts
+const auth = requireAuth(req);
+if (!auth.ok) return auth.response;
+const { id, email, name, avatarUrl } = auth.user;
+await upsertUser({ id, email, name, avatarUrl });
+```
+
+Scope every read and mutation to that id. Reuse the same validation and
+ownership checks in MCP tools. Never use the owner supplied in a request body.
+
 ### AI
 
 - The template `appAi` helper is server-side only. Never import it, or direct SDK `ai`, in `"use client"` files, components, hooks, browser code, or `src/lib/api/` helpers.
