@@ -14,7 +14,7 @@
   },
   "appAgentAction": {
     "sending": "Sending…",
-    "accepted": "Request queued in the App's chat.",
+    "accepted": "✓ Got it! I’ll reply in the chat shortly.",
     "failed": "Couldn’t send the request. Check the App’s chat before trying again."
   },
   "language": {

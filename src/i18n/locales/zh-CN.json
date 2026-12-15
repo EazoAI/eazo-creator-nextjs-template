@@ -14,7 +14,7 @@
   },
   "appAgentAction": {
     "sending": "发送中…",
-    "accepted": "请求已排入 App 的对话。",
+    "accepted": "✓ 收到啦，稍后在对话里回复你。",
     "failed": "请求发送失败。请先查看 App 的对话，再尝试发送。"
   },
   "language": {
