@@ -12,6 +12,11 @@
     "delete": "Delete",
     "userId": "User ID"
   },
+  "appAgentAction": {
+    "sending": "Sending…",
+    "accepted": "Request queued in the App's chat.",
+    "failed": "Couldn’t send the request. Check the App’s chat before trying again."
+  },
   "language": {
     "label": "Language",
     "triggerLabel": "Language: {{language}}",

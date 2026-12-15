@@ -11,7 +11,7 @@ It does not govern Creator build orchestration.
 ## Stack
 
 - Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, Bun.
-- `@eazo/sdk` public surface: `auth`, `device`, `ai`, `storage`, `memory`, `notifications`, `useEazo`, `EazoProvider`, `requireAuth`, and semantic types. Do not reach into SDK internals.
+- `@eazo/sdk` public surface: `auth`, `device`, `ai`, `storage`, `memory`, `notifications`, `useEazo`, `EazoProvider`, `requireAuth`, and semantic types. SDK builds that support source-Chat actions also export `agentActions`. Do not reach into SDK internals.
 - shadcn/ui source components, lucide-react, framer-motion.
 - Drizzle ORM with PostgreSQL through `drizzle-orm` and `postgres.js`.
 - App UI i18n uses `i18next` + `react-i18next` with `en-US` and `zh-CN`.
@@ -21,6 +21,60 @@ It does not govern Creator build orchestration.
 - The app title and description come from `NEXT_PUBLIC_APP_TITLE` and `NEXT_PUBLIC_APP_DESCRIPTION`, stamped by the platform at scaffold time. Do not hardcode product title or description in `src/app/layout.tsx`.
 - Prefer Bun for install and scripts.
 - Before shipping, run `bun run lint` and `bun run build`.
+
+## Ask Eazo in the App's source chat
+
+Use the existing `AppAgentButton` from `@/components/app-agent-button` when the
+creator explicitly asks for an App button whose work should continue in the Chat
+that created the App. Good uses include prioritizing selected tasks, explaining a
+filtered report, and drafting a handoff from the current project.
+
+- Use an action label in the App's language. Build `message` from the current
+  selection or filter so it describes the requested action, the relevant data,
+  and the expected output. Keep the text within 2,000 characters by sending a
+  selection or summary. Keep secrets and unrelated private data out of the request.
+- Check that the installed `@eazo/sdk` exports `agentActions`. Use the template
+  component and its existing API helper for this flow. If the capability is
+  missing, report the SDK prerequisite. Source-Chat delivery uses the Creator
+  bridge. App AI generates results for the App's own interface.
+- The Creator Web host verifies eligibility and routes the action to the App's
+  source Chat. The button appears for an eligible creator in a supported host.
+  Keep the rest of the App usable for shared and standalone viewers. The button
+  acknowledges that the request is queued. Eazo's reply appears in the source Chat.
+
+For a task board that offers suggestions on its current open tasks, pass the
+current task state to the button. This example limits the titles sent and states
+that the result belongs in the Chat.
+
+```tsx
+import { AppAgentButton } from "@/components/app-agent-button";
+
+type Task = { title: string; priority: "high" | "medium" | "low"; done: boolean };
+
+export function PrioritizeTasks({ tasks }: { tasks: Task[] }) {
+  const openTasks = tasks.filter(task => !task.done);
+  const selected = openTasks.slice(0, 8);
+  const lines = selected.map(({ title, priority }) => {
+    const name = Array.from(title.replace(/\s+/gu, " ").trim()).slice(0, 100).join("");
+    return `- ${priority}: ${name}`;
+  });
+  const message = [
+    "Suggest the next three tasks to do and briefly explain the order.",
+    `Open tasks shown (${selected.length} of ${openTasks.length}):`,
+    ...lines,
+    "Return suggestions in this chat.",
+  ].join("\n");
+
+  return openTasks.length > 0
+    ? <AppAgentButton message={message}>Ask Eazo to prioritize tasks</AppAgentButton>
+    : null;
+}
+```
+
+Verify in Creator Web with an eligible creator. Change the selection or App
+state, click once, and check that the source Chat receives one user message
+with the updated data and renders Eazo's reply. Open the App as a shared
+viewer or outside Creator and confirm that the button is hidden.
 
 ## Must Preserve
 

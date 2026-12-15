@@ -12,6 +12,11 @@
     "delete": "删除",
     "userId": "用户 ID"
   },
+  "appAgentAction": {
+    "sending": "发送中…",
+    "accepted": "请求已排入 App 的对话。",
+    "failed": "请求发送失败。请先查看 App 的对话，再尝试发送。"
+  },
   "language": {
     "label": "语言",
     "triggerLabel": "语言：{{language}}",
