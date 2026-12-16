@@ -87,3 +87,7 @@ import { upsertUser } from "@/lib/db/queries";
 Verify the main interaction at phone width. Follow the host Skill's verification
 and delivery steps when provided. For standalone template changes run
 `bun run lint`, `bun test` and `bun run build`.
+
+For standalone multi-user tests, run `bun run dev` with a test database.
+Load `/?__dev_user=alice` or `/?__dev_user=bob` in separate browser contexts.
+Use `/?__dev_user=none` for anonymous access or `bun run dev:real` for real login.
