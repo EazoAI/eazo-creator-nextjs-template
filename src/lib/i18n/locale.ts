@@ -1,6 +1,9 @@
 export const localeCodes = ["en-US", "zh-CN"] as const;
 export type LocaleCode = (typeof localeCodes)[number];
 
+// Use null for a multilingual App that follows the user's preference.
+export const appLanguage: { fixed: LocaleCode | null } = { fixed: "en-US" };
+
 const localeSet = new Set<string>(localeCodes);
 
 export const normalizeLocale = (value: string | null | undefined): LocaleCode | null => {

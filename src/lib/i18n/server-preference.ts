@@ -4,11 +4,12 @@ import {
   parseLocalePreference,
   resolveLocalePreference,
 } from "@/lib/i18n/preference";
-import type { LocaleCode } from "@/lib/i18n/locale";
+import { appLanguage, type LocaleCode } from "@/lib/i18n/locale";
 import { localeFromAcceptLanguage } from "@/lib/i18n/server-locale";
 
 /** Resolved locale for SSR (cookie → Accept-Language when system). */
 export async function getServerLocale(): Promise<LocaleCode> {
+  if (appLanguage.fixed) return appLanguage.fixed;
   const cookieStore = await cookies();
   const raw = cookieStore.get(LOCALE_STORAGE_KEY)?.value;
   const preference = parseLocalePreference(

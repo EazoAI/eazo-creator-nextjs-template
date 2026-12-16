@@ -2,7 +2,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import enUS from "./locales/en-US.json";
 import zhCN from "./locales/zh-CN.json";
-import { localeCodes, normalizeLocale, type LocaleCode } from "@/lib/i18n/locale";
+import { appLanguage, localeCodes, normalizeLocale, type LocaleCode } from "@/lib/i18n/locale";
 import {
   LOCALE_STORAGE_KEY,
   detectSystemLocale,
@@ -30,7 +30,7 @@ const resources = {
 // Shared default; I18nProvider renders each request in the SSR locale.
 void i18n.use(initReactI18next).init({
   resources,
-  lng: "en-US",
+  lng: appLanguage.fixed ?? "en-US",
   fallbackLng: "en-US",
   supportedLngs: [...localeCodes],
   interpolation: { escapeValue: false },

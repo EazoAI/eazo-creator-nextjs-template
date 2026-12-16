@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { normalizeLocale, type LocaleCode } from "@/lib/i18n/locale";
+import { appLanguage, normalizeLocale, type LocaleCode } from "@/lib/i18n/locale";
 
 /** Pick the highest-q supported locale from an HTTP Accept-Language header. */
 export function localeFromAcceptLanguage(
@@ -24,6 +24,7 @@ export function localeFromAcceptLanguage(
 }
 
 export function getRequestLocale(request: NextRequest): LocaleCode {
+  if (appLanguage.fixed) return appLanguage.fixed;
   const fromHeader = normalizeLocale(request.headers.get("x-app-locale"));
   if (fromHeader) return fromHeader;
 
