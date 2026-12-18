@@ -3,6 +3,7 @@ import "./globals.css";
 import Script from "next/script";
 import { Geist } from "next/font/google";
 import { EazoProvider } from "@eazo/sdk/react";
+import { AppShell } from "@/components/app-shell";
 import { cn } from "@/utils/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { UserSyncEffect } from "@/components/user-profile/user-sync-effect";
@@ -84,19 +85,21 @@ export default async function RootLayout({
             {devAuthScript}
           </Script>
         )}
-        <I18nProvider initialLocale={locale}>
-          <EazoProvider>
-            <LocaleSyncEffect />
-            <UserSyncEffect />
-            <div className="eazo-app-root">{children}</div>
-            <Toaster />
-          </EazoProvider>
-        </I18nProvider>
-        <Script
-          src={EAZO_INSPECTOR_SRC}
-          strategy="afterInteractive"
-          data-eazo-inspector="1"
-        />
+        <AppShell preview={children}>
+          <I18nProvider initialLocale={locale}>
+            <EazoProvider>
+              <LocaleSyncEffect />
+              <UserSyncEffect />
+              <div className="eazo-app-root">{children}</div>
+              <Toaster />
+            </EazoProvider>
+          </I18nProvider>
+          <Script
+            src={EAZO_INSPECTOR_SRC}
+            strategy="afterInteractive"
+            data-eazo-inspector="1"
+          />
+        </AppShell>
       </body>
     </html>
   );

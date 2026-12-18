@@ -5,6 +5,15 @@ placeholder, including its marker. Add routes only for distinct screens. Prefer
 one page for a small tool and extract only shared or complex components.
 Use Bun, Next.js App Router, TypeScript, Tailwind v4 and the existing UI primitives.
 
+## Cover preview
+
+The public `/eazo-cover-preview` route reuses the home page without SDK providers.
+In the client home page, branch on `usePathname() === "/eazo-cover-preview"`
+before mounting live hooks or controls. Render the same UI synchronously with
+fixed, synthetic data and put `data-eazo-cover-root` on the populated full-screen
+element only in this mode. Never access sessions, storage, APIs or databases
+in preview. The template handles the ready signal.
+
 ## Agent actions
 
 AppAgentButton lets users delegate tasks to their Eazo Agent

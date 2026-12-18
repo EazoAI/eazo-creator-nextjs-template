@@ -30,6 +30,7 @@ export function getDevAuthScript(): string | null {
   if (!enabled()) return null;
   // Run before the SDK reads its web session; host-provided identities stay intact.
   return `(() => {
+    if (location.pathname === "/eazo-cover-preview") return;
     if (window !== window.top || window.ReactNativeWebView) return;
     try {
       const key = "eazo.session";
