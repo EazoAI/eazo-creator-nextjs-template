@@ -182,3 +182,13 @@ test("the actual browser SDK hydrates each mock identity through the existing pr
     });
   }
 });
+
+test("cover preview never seeds a development session", async () => {
+  const browser = new Window({ url: "http://localhost/eazo-cover-preview?__dev_user=alice" });
+  try {
+    runBootstrap(browser, getDevAuthScript()!);
+    expect(browser.localStorage.getItem("eazo.session")).toBeNull();
+  } finally {
+    await browser.close();
+  }
+});
