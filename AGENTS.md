@@ -43,8 +43,12 @@ For multiple languages or a new locale, see `references/i18n.md`.
 
 Follow the selected design. Use existing theme variables, shared primitives
 and lucide-react icons. Keep CSS imports first, use next/font for fonts, and
-keep screen styles local. Use full-bleed backgrounds, safe-pt / safe-pb on
-controls, accessible labels and comfortable phone tap targets. Handle loading,
+keep screen styles local. RootLayout's .eazo-app-root already pads all four edges.
+Use h-app for a single-screen layout or min-h-app for a scrolling page.
+Keep full-bleed backgrounds on the root. Avoid duplicate insets on children.
+For immersive media, put data-eazo-immersive on the direct page element.
+Use safe-pt, safe-pb and safe-px for exposed controls in immersive layouts
+and viewport-fixed overlays. Keep labels accessible and tap targets comfortable. Handle loading,
 empty, failure and success states where applicable.
 
 ## Common imports

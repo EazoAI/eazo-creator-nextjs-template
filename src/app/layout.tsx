@@ -88,7 +88,7 @@ export default async function RootLayout({
           <EazoProvider>
             <LocaleSyncEffect />
             <UserSyncEffect />
-            {children}
+            <div className="eazo-app-root">{children}</div>
             <Toaster />
           </EazoProvider>
         </I18nProvider>
