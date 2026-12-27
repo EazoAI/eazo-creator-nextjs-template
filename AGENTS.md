@@ -76,6 +76,8 @@ import { requireAuth } from "@/lib/auth";
 import { upsertUser } from "@/lib/db/queries";
 ```
 
+For SDK usage examples, see [references/platform.md](references/platform.md).
+
 ## Preserve the platform
 
 - Keep layout providers, UserSyncEffect, Toaster, inspector script, viewportFit,
@@ -92,15 +94,3 @@ import { upsertUser } from "@/lib/db/queries";
 - Only add services the task needs. Keep Drizzle schema, queries and migrations
   in src/lib/db. Include generated migrations. Register user-scoped MCP tools
   in src/lib/mcp/server.ts. Preserve the MCP transport.
-- For API examples, AI, memory, storage, MCP or notifications read the relevant section of
-  references/platform.md. Use the supplied platform environment.
-
-## Verification
-
-Verify the main interaction at phone width. Follow the host Skill's verification
-and delivery steps when provided. For standalone template changes run
-`bun run lint`, `bun test` and `bun run build`.
-
-For standalone multi-user tests, run `bun run dev` with a test database.
-Load `/?__dev_user=alice` or `/?__dev_user=bob` in separate browser contexts.
-Use `/?__dev_user=none` for anonymous access or `bun run dev:real` for real login.
