@@ -27,6 +27,7 @@
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "framer-motion": "^12.38.0",
+    "geist": "1.10.0",
     "i18next": "^25.8.14",
     "lucide-react": "^1.8.0",
     "next": "16.2.4",
@@ -52,5 +53,8 @@
     "happy-dom": "^20.11.1",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "optionalDependencies": {
+    "@typescript/typescript-linux-x64": "7.1.2"
   }
 }

@@ -4,7 +4,13 @@ import type { User } from "@eazo/sdk/server";
 const ALIAS = /^[a-z0-9][a-z0-9_-]{0,31}$/;
 
 function enabled() {
-  return process.env.NODE_ENV === "development" && process.env.EAZO_DEV_MOCK_AUTH === "1";
+  if (process.env.EAZO_DEV_MOCK_AUTH !== "1" || process.env.VERCEL || process.env.VERCEL_ENV) return false;
+  if (process.env.NODE_ENV === "development") return true;
+  // Only the preview launcher's exact loopback command. No request header can opt in.
+  const [, , command, hostFlag, host, portFlag, port] = process.argv;
+  return process.env.NODE_ENV === "production" && process.env.EAZO_TEMP_PREVIEW === "1" &&
+    process.argv.length === 7 && command === "start" && hostFlag === "--hostname" &&
+    host === "127.0.0.1" && portFlag === "--port" && /^\d+$/.test(port);
 }
 
 export function getDevUser(raw: string | null): User | null {

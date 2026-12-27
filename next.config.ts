@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  ...(process.env.EAZO_TEMP_PREVIEW === "1" && !process.env.VERCEL && !process.env.VERCEL_ENV
+    ? {
+        // next_preview.py checks generated types before it starts the server.
+        typescript: { ignoreBuildErrors: true },
+        experimental: {
+          turbopackFileSystemCacheForBuild: true,
+          cpus: 1,
+          turbopackMinify: false,
+          turbopackSourceMaps: false,
+          turbopackInputSourceMaps: false,
+          turbopackPluginRuntimeStrategy: "workerThreads" as const,
+        },
+      }
+    : {}),
   images: {
     unoptimized: true,
   },

@@ -11,6 +11,7 @@ const { getDevAuthScript, getDevUser } = await import("./dev");
 const { requireAuth } = await import("./index");
 const { GET: profile } = await import("@/app/api/user/profile/route");
 
+const savedArgv = process.argv;
 const savedEnv = { ...process.env };
 const privateKey = "1".padStart(64, "0");
 const session = (alias: unknown) => JSON.stringify({ __eazoDevUser: alias });
@@ -24,11 +25,15 @@ beforeEach(() => {
     EAZO_DEV_MOCK_AUTH: "1",
     EAZO_PRIVATE_KEY: privateKey,
   });
+  delete process.env.VERCEL;
+  delete process.env.VERCEL_ENV;
+  delete process.env.EAZO_TEMP_PREVIEW;
   upsertUser.mockClear();
 });
 
 afterEach(() => {
-  for (const key of ["NODE_ENV", "EAZO_DEV_MOCK_AUTH", "EAZO_PRIVATE_KEY"]) {
+  process.argv = savedArgv;
+  for (const key of ["VERCEL", "VERCEL_ENV", "EAZO_TEMP_PREVIEW", "NODE_ENV", "EAZO_DEV_MOCK_AUTH", "EAZO_PRIVATE_KEY"]) {
     if (savedEnv[key] === undefined) delete process.env[key];
     else process.env[key] = savedEnv[key];
   }
@@ -69,6 +74,24 @@ test("mock auth requires both development mode and the explicit server flag", as
     expect(response.status).toBe(401);
   }
   expect(upsertUser).not.toHaveBeenCalled();
+});
+
+test("only a private preview start can enable production mock profiles", async () => {
+  Object.assign(process.env, { NODE_ENV: "production", EAZO_TEMP_PREVIEW: "1" });
+  process.argv = ["node", "next", "start", "--hostname", "127.0.0.1", "--port", "3012"];
+  expect(getDevAuthScript()).toBeTruthy();
+  expect((await profile(request(session("alice")))).status).toBe(200);
+  expect((await profile(request(null))).status).toBe(401);
+  for (const key of ["VERCEL", "VERCEL_ENV"]) {
+    process.env[key] = "1";
+    expect((await profile(request(session("alice")))).status).toBe(401);
+    delete process.env[key];
+  }
+  process.argv[4] = "0.0.0.0";
+  expect(getDevUser(session("alice"))).toBeNull();
+  process.argv[4] = "127.0.0.1";
+  delete process.env.EAZO_TEMP_PREVIEW;
+  expect(getDevAuthScript()).toBeNull();
 });
 
 // Exercise the SDK verifier with a genuine session and a public test-only key.
